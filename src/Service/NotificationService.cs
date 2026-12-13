@@ -7,7 +7,6 @@ using System.Reflection;
 using System.Windows.Forms;
 using System.Windows.Input;
 using System.Windows.Threading;
-using Cursors = System.Windows.Input.Cursors;
 using WpfApplication = System.Windows.Application;
 
 namespace WinMemoryCleaner
@@ -551,8 +550,6 @@ namespace WinMemoryCleaner
                 {
                     if (_disposed)
                         return;
-
-                    Mouse.OverrideCursor = running ? Cursors.Wait : null;
 
                     if (_notifyIcon != null && _notifyIcon.ContextMenuStrip != null)
                         _notifyIcon.ContextMenuStrip.Enabled = !running;

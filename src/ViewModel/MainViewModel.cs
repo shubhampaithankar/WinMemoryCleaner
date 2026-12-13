@@ -1802,8 +1802,19 @@ namespace WinMemoryCleaner
                 }
                 finally
                 {
-                    IsOptimizationRunning = false;
-                    IsBusy = false;
+                    // IsBusy must always be cleared, otherwise the window body stays disabled forever
+                    try
+                    {
+                        IsOptimizationRunning = false;
+                    }
+                    catch (Exception e)
+                    {
+                        Logger.Error(e);
+                    }
+                    finally
+                    {
+                        IsBusy = false;
+                    }
 
                     NotificationService.Update(Computer.Memory, IsOptimizationRunning);
 

@@ -369,10 +369,12 @@ namespace WinMemoryCleaner
                                 MainWindow.Hide();
 
                                 MainWindow.ShowInTaskbar = false;
+
+                                // Off the UI thread, and only when hiding: paging everything back in on show stalls the window
+                                ThreadPool.QueueUserWorkItem(_ => ReleaseMemory());
                                 break;
                         }
 
-                        ReleaseMemory();
                         return;
 
                     // Optimize

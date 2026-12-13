@@ -25,8 +25,19 @@
     <Border Background="{DynamicResource PrimaryBackground}" 
             BorderBrush="{DynamicResource PrimaryBorder}" 
             BorderThickness="1" 
-            CornerRadius="8"
-            IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBooleanConverter}, FallbackValue=True}">
+            CornerRadius="8">
+        <Border.Resources>
+            <!-- Disables the body while busy, the header stays interactive (drag, minimize, close) -->
+            <Style x:Key="BusyBodyStyle" TargetType="{x:Type Grid}">
+                <Setter Property="IsEnabled" Value="{Binding IsBusy, Converter={StaticResource InverseBooleanConverter}, FallbackValue=True}" />
+                <Style.Triggers>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Cursor" Value="Wait" />
+                        <Setter Property="ForceCursor" Value="True" />
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Resources>
         <StackPanel>
             <!-- Header -->
             <Grid Margin="10, 10, 0, 0">
@@ -58,6 +69,7 @@
                             Content="?"
                             Cursor="Arrow"
                             FontFamily="Arial"
+                            IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBooleanConverter}, FallbackValue=True}"
                             Margin="10, 0, 5, 0"
                             PreviewMouseRightButtonDown="OnHelpButtonPreviewMouseRightButtonDown"
                             ToolTip="{Binding Path=(local:Localizer.String).Help}"
@@ -194,6 +206,7 @@
             </Grid>
             <!-- Content -->
             <Grid Margin="10, 0, 10, 0"
+                  Style="{StaticResource BusyBodyStyle}"
                   Visibility="{Binding CompactMode, Converter={StaticResource InverseBooleanToVisibilityConverter}, FallbackValue={x:Static Visibility.Visible}}"
                   x:Name="ContentGrid">
                 <Grid.ColumnDefinitions>
@@ -616,7 +629,8 @@
                 </Grid>
             </Grid>
             <!-- Footer -->
-            <Grid Margin="10, 0, 10, 10">
+            <Grid Margin="10, 0, 10, 10"
+                  Style="{StaticResource BusyBodyStyle}">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
